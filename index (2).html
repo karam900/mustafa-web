@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إدارة علامة الفيتامينات</title>
+<meta name="claude:search" content="تطبيق عربي لإدارة علامة فيتامينات تُصنَّع عند معمل في إسطنبول وتُباع للصيدليات في العراق: مهام التسجيل والموافقات، دفعات المعمل بالدولار، حاسبة كلفة الوحدة بالدينار، وديون الصيدليات الآجلة لمدة 60 يوماً. يعمل على الجوال والكمبيوتر.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--surface:#fff;--ink:#14302b;--mute:#5d726d;--line:#dbe3df;--teal:#1f6f62;--teal-ink:#fff;--amber:#b85d16;--red:#b3402f;--tint:#e4efeb;--amberbg:#fdebdc;--redbg:#f8e0db;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--surface:#17251f;--ink:#e6f0ec;--mute:#93aaa3;--line:#2a3d36;--teal:#4fb5a1;--teal-ink:#0b1714;--amber:#f09a5b;--red:#e57a68;--tint:#1d3530;--amberbg:#3a2a1c;--redbg:#3c2420}}
+:root[data-theme="dark"]{--bg:#0f1a18;--surface:#17251f;--ink:#e6f0ec;--mute:#93aaa3;--line:#2a3d36;--teal:#4fb5a1;--teal-ink:#0b1714;--amber:#f09a5b;--red:#e57a68;--tint:#1d3530;--amberbg:#3a2a1c;--redbg:#3c2420}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:9;border-bottom:1px solid var(--line)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+h1{font-size:22px;font-weight:800;margin:0;padding:14px 0 6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px}
+nav button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;padding:6px 16px;border-radius:999px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:700}
+main{padding:18px 0 60px}
+h2{font-size:18px;margin:22px 0 8px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.top h2{margin:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 16px;background:var(--teal);color:var(--teal-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:4px 12px;font-size:14px}
+.btn.del{color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.net{background:var(--teal);color:var(--teal-ink);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.net b{display:block;font-size:30px;line-height:1.2;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{font-size:24px;display:block;line-height:1.3}
+.stat span{color:var(--mute);font-size:14px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .main{flex:1 1 220px;min-width:0}
+.row .main strong{display:block}
+.row .sub{color:var(--mute);font-size:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--tint);color:var(--teal);border:0;font-family:inherit}
+.pill.warn{background:var(--amberbg);color:var(--amber)}
+.pill.bad{background:var(--redbg);color:var(--red)}
+button.pill{cursor:pointer;padding:3px 12px}
+.empty{padding:26px 16px;text-align:center;color:var(--mute)}
+.alert{border-inline-start:5px solid var(--amber);background:var(--amberbg);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.alert.bad{border-color:var(--red);background:var(--redbg)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);width:min(440px,94vw);padding:18px;font:inherit}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dlg-acts{display:flex;gap:8px;margin-top:16px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px}
+.cost{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:6px}
+.cost label{margin:0;flex:1 1 120px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>إدارة علامة الفيتامينات</h1><nav id="nav"></nav></div></header>
+<main class="wrap" id="app"></main>
+<dialog id="dlg"><form id="frm"><h2 id="dt" style="margin-top:0"></h2><div id="flds"></div><div class="dlg-acts"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" id="cancel">إلغاء</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const K="vitamin-brand-v2";
+const P=["مغنيسيوم كومبلكس + B6","أوميغا 3","D3 + K2","مشهي أطفال"];
+const TS=["لم يبدأ","جاري","تم"],FS=["تفاوض","قيد التصنيع","جاهز للشحن","وصل"],PAY=["غير مدفوعة","مدفوعة"];
+const GEN=["إيجاد وكيل أو مكتب علمي بالعراق","تسجيل الشركة والمورد بوزارة الصحة العراقية","اختيار شركة شحن وتخليص جمركي","إجازة الاستيراد للشحنة"];
+const PER=["تحاليل المنتج (COA) من المعمل","أوراق التصنيع والموافقات التركية","تسجيل المنتج بوزارة الصحة العراقية","الملصق العربي على العبوة"];
+const T={
+ tasks:{t:"المهام",add:"مهمة جديدة",f:[["title","المهمة","text"],["product","المنتج","select",["عام",...P]],["status","الحالة","select",TS],["due","الموعد","date"],["note","ملاحظة","text"]]},
+ prod:{t:"طلبية المعمل",f:[["price","سعر الوحدة بالدولار","number"],["qty","الكمية","number"],["status","حالة التصنيع","select",FS],["p1","الدفعة الأولى (50%)","select",PAY],["p2","الدفعة الثانية (50%)","select",PAY],["lic","رسوم الترخيص بالليرة التركية (مرة وحدة)","number"]]},
+ sales:{t:"مبيعات الصيدليات",add:"بيعة جديدة",f:[["pharm","اسم الصيدلية","text"],["product","المنتج","select",P],["qty","الكمية","number"],["price","سعر الوحدة بالدينار","number"],["date","تاريخ البيع","date"],["paid","التسديد","select",["غير مسدد","مسدد"]]]}
+};
+const TABS=[["dash","الرئيسية"],["tasks","المهام"],["factory","المعمل"],["cost","الكلفة"],["sales","الصيدليات"]];
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=x=>Math.round(+x||0).toLocaleString("en-US");
+const n2=x=>(+x||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+let S=null,tab="dash",edit=null,pend=null;
+function seed(){
+  let id=1;
+  const tasks=[...GEN.map(t=>({id:id++,title:t,product:"عام",status:"لم يبدأ",due:"",note:""}))];
+  P.forEach(p=>PER.forEach(t=>tasks.push({id:id++,title:t,product:p,status:"لم يبدأ",due:"",note:""})));
+  return {tasks,prod:P.map((name,i)=>({id:i+1,name,qty:3000,price:0,status:"تفاوض",p1:"غير مدفوعة",p2:"غير مدفوعة",sell:0})),sales:[],set:{rate:1500,ship:0,cust:0}};
+}
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+if(!S)S=seed();S.set=S.set||{};if(!S.set.lira)S.set.lira=51;S.prod.forEach(p=>{if(p.lic==null)p.lic=135000;if(p.iq==null)p.iq=Math.round((+p.qty||0)/2);if(p.sellTR==null)p.sellTR=0});if(S.set.kdv==null)S.set.kdv=20;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const dueOf=s=>{const d=new Date(s.date);d.setDate(d.getDate()+60);return d.toISOString().slice(0,10)};
+const sTotal=s=>s.qty*s.price;
+const unpaid=()=>S.sales.filter(s=>s.paid!=="مسدد");
+const overdue=()=>unpaid().filter(s=>dueOf(s)<today());
+const licUnit=p=>((+p.lic||0)/(+S.set.lira||1))/(+p.qty||1);
+const unitCost=p=>{const tq=sum(S.prod,x=>+x.qty||0)||1;return (+p.price||0)+((+S.set.ship||0)+(+S.set.cust||0))/tq+licUnit(p)};
+
+function dash(){
+  const done=S.tasks.filter(t=>t.status==="تم").length,tot=S.prod.reduce((a,p)=>a+p.qty*p.price,0);
+  const paid=sum(S.prod,p=>p.qty*p.price/2*((p.p1==="مدفوعة")+(p.p2==="مدفوعة")));
+  let al="";
+  overdue().forEach(s=>al+=`<div class="alert bad">${esc(s.pharm)} متأخرة عن التسديد: ${n(sTotal(s))} د.ع (استحقت ${dueOf(s)})</div>`);
+  S.prod.filter(p=>p.status==="جاهز للشحن"&&p.p2!=="مدفوعة").forEach(p=>al+=`<div class="alert">${esc(p.name)} جاهز للشحن، الدفعة الثانية ${n(p.qty*p.price/2)}$ لسه ما انسددت</div>`);
+  S.tasks.filter(t=>t.status!=="تم"&&t.due&&t.due<today()).forEach(t=>al+=`<div class="alert">مهمة متأخرة: ${esc(t.title)} (${esc(t.product)})</div>`);
+  return `<div class="net"><span>المتبقي من الدين على الصيدليات</span><b>${n(sum(unpaid(),sTotal))} د.ع</b></div>
+  <div class="stats"><div class="stat"><b>${done} / ${S.tasks.length}</b><span>مهام منجزة</span></div><div class="stat"><b>${n(paid)}$ / ${n(tot)}$</b><span>مدفوع للمعمل</span></div><div class="stat"><b>${overdue().length}</b><span>صيدليات متأخرة</span></div></div>
+  <h2>تنبيهات</h2>${al||'<div class="empty list">ما اكو تنبيهات هسه.</div>'}`;
+}
+function tasks(){
+  const rows=S.tasks.map(t=>{
+    const late=t.status!=="تم"&&t.due&&t.due<today();
+    return `<div class="row"><div class="main"><strong>${esc(t.title)}</strong><span class="sub">${esc(t.product)}${t.due?" · الموعد "+esc(t.due):""}${t.note?" · "+esc(t.note):""}</span></div><div class="acts"><button class="pill ${t.status==="تم"?"":late?"bad":"warn"}" data-a="cyc" data-id="${t.id}">${t.status}</button><button class="btn ghost" data-a="edit" data-k="tasks" data-id="${t.id}">تعديل</button>${delBtn("tasks",t.id)}</div></div>`}).join("");
+  return `<div class="top"><h2>المهام</h2><button class="btn" data-a="add" data-k="tasks">مهمة جديدة</button></div><div class="list">${rows||'<div class="empty">ما اكو مهام.</div>'}</div>`;
+}
+function delBtn(k,id){return `<button class="btn ghost del" data-a="del" data-k="${k}" data-id="${id}">${pend===k+id?"تأكيد الحذف":"حذف"}</button>`}
+function factory(){
+  return `<div class="top"><h2>طلبية المعمل (بالدولار)</h2></div><div class="list">`+S.prod.map(p=>{
+    const tot=p.qty*p.price,pd=tot/2*((p.p1==="مدفوعة")+(p.p2==="مدفوعة"));
+    return `<div class="row"><div class="main"><strong>${esc(p.name)}</strong><span class="sub">${n(p.qty)} قطعة × ${n2(p.price)}$ = ${n(tot)}$ · مدفوع ${n(pd)}$ · باقي ${n(tot-pd)}$</span></div><div class="acts"><span class="pill ${p.status==="وصل"?"":"warn"}">${p.status}</span><span class="pill ${p.p1==="مدفوعة"?"":"bad"}">دفعة 1</span><span class="pill ${p.p2==="مدفوعة"?"":"bad"}">دفعة 2</span><button class="btn ghost" data-a="edit" data-k="prod" data-id="${p.id}">تعديل</button></div></div>`}).join("")+`</div>`;
+}
+function cost(){
+  const s=S.set;
+  return `<h2>المصاريف المشتركة</h2><div class="set"><label>سعر الصرف (دينار لكل دولار)<input type="number" inputmode="decimal" data-s="rate" value="${s.rate}"></label><label>إجمالي الشحن بالدولار<input type="number" inputmode="decimal" data-s="ship" value="${s.ship}"></label><label>إجمالي الجمارك والتخليص بالدولار<input type="number" inputmode="decimal" data-s="cust" value="${s.cust}"></label><label>سعر الدولار بالليرة التركية<input type="number" inputmode="decimal" data-s="lira" value="${s.lira}"></label></div>
+  <h2>كلفة الوحدة وهامش الربح</h2><div class="list">`+S.prod.map(p=>{
+    const c=unitCost(p),ci=c*s.rate,m=p.sell>0?(p.sell-ci)/p.sell*100:0;
+    return `<div class="row"><div class="main"><strong>${esc(p.name)}</strong><span class="sub">الكلفة الواصلة: ${n2(c)}$ = ${n(ci)} د.ع للوحدة · منها ترخيص ${n2(licUnit(p))}$ (${n(p.lic)} ليرة مرة وحدة)</span><div class="cost"><label>سعر البيع للصيدلية (د.ع)<input type="number" inputmode="decimal" data-p="${p.id}" value="${p.sell}"></label></div></div><span class="pill ${p.sell>0?(m>=25?"":"warn"):"bad"}">${p.sell>0?"هامش "+n2(m)+"%":"حدد سعر البيع"}</span></div>`}).join("")+`</div>`;
+}
+function cost2(){
+  const s=S.set,qi=sum(S.prod,p=>+p.iq||0)||1,sh=((+s.ship||0)+(+s.cust||0))/qi;let tot=0;
+  const pill=(price,m)=>`<span class='pill ${price>0?(m>=25?'':'warn'):'bad'}'>${price>0?'هامش '+n2(m)+'%':'حدد سعر البيع'}</span>`;
+  const rows=S.prod.map(p=>{
+    const base=(+p.price||0)+licUnit(p),cI=base+sh,cId=cI*s.rate,cT=base*s.lira,trU=Math.max(0,(+p.qty||0)-(+p.iq||0));
+    const net=(+p.sellTR||0)/(1+(+s.kdv||0)/100);
+    const mI=p.sell>0?(p.sell-cId)/p.sell*100:0,mT=net>0?(net-cT)/net*100:0;
+    const pI=p.sell>0?(p.sell/s.rate-cI)*(+p.iq||0):0,pT=net>0?(net/s.lira-base)*trU:0;
+    tot+=pI+pT;
+    return `<div class='row'><div class='main'><strong>${esc(p.name)}</strong>
+    <div class='cost'><label>الكمية للعراق (من ${n(p.qty)})<input type='number' inputmode='decimal' data-i='${p.id}' value='${p.iq}'></label><span class='sub'>الباقي لتركيا: ${n(trU)} قطعة</span></div>
+    <h2 style='font-size:16px;margin:14px 0 2px'>العراق</h2>
+    <span class='sub'>الكلفة: ${n2(cI)}$ = ${n(cId)} د.ع للوحدة (شامل الترخيص والشحن) · ربح الكمية: ${n(pI)}$</span>
+    <div class='cost'><label>سعر البيع للصيدلية (د.ع)<input type='number' inputmode='decimal' data-p='${p.id}' value='${p.sell}'></label>${pill(p.sell,mI)}</div>
+    <h2 style='font-size:16px;margin:14px 0 2px'>تركيا</h2>
+    <span class='sub'>الكلفة: ${n(cT)} ليرة للوحدة (شامل الترخيص) · السعر بعد KDV: ${n2(net)} ليرة · ربح الكمية: ${n(pT)}$</span>
+    <div class='cost'><label>سعر البيع بتركيا (ليرة، شامل KDV)<input type='number' inputmode='decimal' data-t='${p.id}' value='${p.sellTR}'></label>${pill(net,mT)}</div></div></div>`;
+  }).join('');
+  return `<h2>الإعدادات المشتركة</h2><div class='set'><label>سعر الدولار بالدينار<input type='number' inputmode='decimal' data-s='rate' value='${s.rate}'></label><label>سعر الدولار بالليرة التركية<input type='number' inputmode='decimal' data-s='lira' value='${s.lira}'></label><label>إجمالي الشحن للعراق بالدولار<input type='number' inputmode='decimal' data-s='ship' value='${s.ship}'></label><label>إجمالي الجمارك والتخليص بالدولار<input type='number' inputmode='decimal' data-s='cust' value='${s.cust}'></label><label>نسبة KDV بتركيا %<input type='number' inputmode='decimal' data-s='kdv' value='${s.kdv}'></label></div>
+  <div class='net' style='margin-top:14px'><span>إجمالي الربح المتوقع (لو انباعت كل الكمية)</span><b>${n(tot)}$</b></div>
+  <h2>كلفة الوحدة وهامش الربح لكل سوق</h2><div class='list'>${rows}</div>`;
+}
+function sales(){
+  const rows=S.sales.map(x=>{const od=x.paid!=="مسدد"&&dueOf(x)<today();
+    return `<div class="row"><div class="main"><strong>${esc(x.pharm)}</strong><span class="sub">${esc(x.product)} × ${n(x.qty)} = ${n(sTotal(x))} د.ع · الاستحقاق ${dueOf(x)}</span></div><div class="acts"><button class="pill ${x.paid==="مسدد"?"":od?"bad":"warn"}" data-a="pay" data-id="${x.id}">${x.paid==="مسدد"?"مسدد":od?"متأخر":"غير مسدد"}</button><button class="btn ghost" data-a="edit" data-k="sales" data-id="${x.id}">تعديل</button>${delBtn("sales",x.id)}</div></div>`}).join("");
+  return `<div class="top"><h2>مبيعات الصيدليات (آجل 60 يوم)</h2><button class="btn" data-a="add" data-k="sales">بيعة جديدة</button></div><div class="list">${rows||'<div class="empty">ما اكو مبيعات بعد. اضغط «بيعة جديدة» لتسجل أول بيعة.</div>'}</div>`;
+}
+function render(){
+  $("#nav").innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-k="${k}" aria-current="${k===tab}">${t}</button>`).join("");
+  $("#app").innerHTML={dash,tasks,factory,cost:cost2,sales}[tab]();
+}
+function openDlg(k,id){
+  const x=id?S[k].find(a=>a.id===id):{};edit={k,id};
+  $("#dt").textContent=(id?"تعديل: ":"")+T[k].t;
+  $("#flds").innerHTML=T[k].f.map(([key,lab,type,opts])=>{
+    const v=x[key]??(key==="date"&&!id?today():"");
+    if(type==="select")return `<label>${lab}<select name="${key}">${opts.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select></label>`;
+    return `<label>${lab}<input name="${key}" type="${type}" value="${esc(v)}" ${type==="number"?'min="0" step="any" inputmode="decimal"':""} ${key==="title"||key==="pharm"?"required":""}></label>`;
+  }).join("");
+  $("#dlg").showModal();
+}
+$("#frm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const {k,id}=edit,fd=new FormData(e.target),o={};
+  T[k].f.forEach(([key,,type])=>{const v=fd.get(key);o[key]=type==="number"?(+v||0):v});
+  if(id)Object.assign(S[k].find(a=>a.id===id),o);else S[k].push(Object.assign({id:Date.now()},o));
+  save();$("#dlg").close();render();
+});
+$("#cancel").onclick=()=>$("#dlg").close();
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.s){S.set[t.dataset.s]=+t.value||0;save();render()}
+  else if(t.dataset.p){S.prod.find(p=>p.id===+t.dataset.p).sell=+t.value||0;save();render()}
+  else if(t.dataset.t){S.prod.find(p=>p.id===+t.dataset.t).sellTR=+t.value||0;save();render()}
+  else if(t.dataset.i){const p=S.prod.find(p=>p.id===+t.dataset.i);p.iq=Math.min(+t.value||0,+p.qty||0);save();render()}
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,k=b.dataset.k,id=b.dataset.id?+b.dataset.id:null;
+  if(a!=="del")pend=null;
+  if(a==="tab"){tab=k;render();window.scrollTo(0,0)}
+  else if(a==="add")openDlg(k);
+  else if(a==="edit")openDlg(k,id);
+  else if(a==="cyc"){const t=S.tasks.find(x=>x.id===id);t.status=TS[(TS.indexOf(t.status)+1)%3];save();render()}
+  else if(a==="pay"){const x=S.sales.find(s=>s.id===id);x.paid=x.paid==="مسدد"?"غير مسدد":"مسدد";save();render()}
+  else if(a==="del"){
+    const dk=k+id;
+    if(pend===dk){S[k]=S[k].filter(x=>x.id!==id);pend=null;save()}else pend=dk;
+    render();
+  }
+});
+render();
+</script>
+</body>
+</html>
